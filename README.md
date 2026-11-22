@@ -1,0 +1,20 @@
+# Varde-data
+
+Åpne data som appen Varde henter.
+
+## Hytter.json
+
+Betjente, selvbetjente og ubetjente turisthytter i Norge fra Kartverkets
+[N50 Kartdata](https://kartkatalog.geonorge.no/metadata/n50-kartdata/ea192681-d039-42ec-b1bc-f3ce04c189ac),
+oppdatert automatisk hver søndag av jobben i `.github/workflows/hytter.yml`.
+
+Hver hytte har navn, posisjon (WGS84), betjeningsgrad (`staffed`, `selfService`, `unstaffed`),
+om den eies av DNT, og om den er låst.
+
+Lista lages av `oppdater_hytter.py`, som bare bruker Pythons standardbibliotek:
+
+```
+python3 oppdater_hytter.py Hytter.json
+```
+
+Data: © Kartverket, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

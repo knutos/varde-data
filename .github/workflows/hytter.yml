@@ -1,0 +1,37 @@
+name: Oppdater hytter
+
+on:
+  # Geonorge oppdaterer N50 Kartdata hver uke (lørdag). Søndag morgen er dataene på plass.
+  schedule:
+    - cron: "0 4 * * 0"
+  # Kan også startes for hånd under Actions på github.com
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  oppdater:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Hent hyttene fra N50 Kartdata
+        run: python3 oppdater_hytter.py Hytter.json
+
+      - name: Lagre endringer
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Hytter.json
+          if git diff --cached --quiet; then
+            echo "Ingen endringer i hyttene denne uka."
+          else
+            git commit -m "Hytter fra N50 Kartdata $(date -u +%Y-%m-%d)"
+            git push
+          fi
