@@ -9,7 +9,9 @@ Betjente, selvbetjente og ubetjente turisthytter i Norge fra Kartverkets
 oppdatert automatisk hver søndag av jobben i `.github/workflows/hytter.yml`.
 
 Hver hytte har navn, posisjon (WGS84), betjeningsgrad (`staffed`, `selfService`, `unstaffed`),
-om den eies av DNT, og om den er låst.
+om den eies av DNT, og om den er låst. Hytter som også finnes på [ut.no](https://ut.no), har
+lenke til siden sin der i `utno`. Hyttene på ut.no kobles på navn innen 2 km, eller på posisjon
+innen 75 meter. Svarer ikke ut.no, brukes lenkene fra forrige uke.
 
 Lista lages av `oppdater_hytter.py`, som bare bruker Pythons standardbibliotek:
 
