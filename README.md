@@ -13,7 +13,16 @@ om den eies av DNT, og om den er låst. Hytter som også finnes på [ut.no](http
 lenke til siden sin der i `utno`. Hyttene på ut.no kobles på navn innen 2 km, eller på posisjon
 innen 75 meter. Svarer ikke ut.no, brukes lenkene fra forrige uke.
 
-Lista lages av `oppdater_hytter.py`, som bare bruker Pythons standardbibliotek:
+## Ruter.json
+
+Rutekodene til rutene på [ut.no](https://ut.no), som `{"jot89": 13394577}`. Koden er den samme
+som rutenummeret i Kartverkets Turrutebasen, så Varde kan lenke fra en sti i kartet til
+rutebeskrivelsen, f.eks. `https://ut.no/rutebeskrivelse/13394577`. Lages av `oppdater_ruter.py`
+i samme ukentlige jobb.
+
+## Skriptene
+
+Hyttelista lages av `oppdater_hytter.py`, som bare bruker Pythons standardbibliotek:
 
 ```
 python3 oppdater_hytter.py Hytter.json
