@@ -25,8 +25,11 @@ i samme ukentlige jobb.
 DNTs kvistede skiløyper fra Kartverkets
 [Turrutebasen](https://kartkatalog.geonorge.no/?text=turrutebasen):
 løypene DNT eller et medlemslag har ansvaret for, og som er sesongmerket eller upreparert.
-Hver løype er en liste med `[breddegrad, lengdegrad]` (WGS84, fem desimaler). Varde viser dem
-som kartlag og legger skirutene langs dem. Lages av `oppdater_skiloyper.py` i samme ukentlige jobb.
+Én strekning per linje, med `linje` som `[breddegrad, lengdegrad]` (WGS84, fem desimaler),
+`merking` og `preparering`, og `ruter` med `navn`, `nummer`, `gradering` og `ansvar` for rutene
+strekningen hører til. Tekstene er de samme som i Kartverkets kart. Varde viser løypene som
+kartlag, viser kortet for en løype og veileder langs den uten nett, og legger skirutene langs
+dem. Lages av `oppdater_skiloyper.py` i samme ukentlige jobb.
 
 ## Skriptene
 
