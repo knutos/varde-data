@@ -20,6 +20,14 @@ som rutenummeret i Kartverkets Turrutebasen, så Varde kan lenke fra en sti i ka
 rutebeskrivelsen, f.eks. `https://ut.no/rutebeskrivelse/13394577`. Lages av `oppdater_ruter.py`
 i samme ukentlige jobb.
 
+## Skiloyper.json
+
+DNTs kvistede skiløyper fra Kartverkets
+[Turrutebasen](https://kartkatalog.geonorge.no/?text=turrutebasen):
+løypene DNT eller et medlemslag har ansvaret for, og som er sesongmerket eller upreparert.
+Hver løype er en liste med `[breddegrad, lengdegrad]` (WGS84, fem desimaler). Varde viser dem
+som kartlag og legger skirutene langs dem. Lages av `oppdater_skiloyper.py` i samme ukentlige jobb.
+
 ## Skriptene
 
 Hyttelista lages av `oppdater_hytter.py`, som bare bruker Pythons standardbibliotek:
