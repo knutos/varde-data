@@ -65,8 +65,9 @@ def main():
 
     # Samme rekkefølge hver uke, så fila bare endres når løypene gjør det
     lines.sort()
+    # Én løype per linje, så fila kan leses i Xcode og endringene fra uke til uke ses i git
     with open(output, "w", encoding="utf-8") as file:
-        json.dump(lines, file, separators=(",", ":"))
+        file.write("[\n" + ",\n".join(json.dumps(line, separators=(",", ":")) for line in lines) + "\n]\n")
     print(f"{len(lines)} kvistede løyper lagret i {output}")
 
 
